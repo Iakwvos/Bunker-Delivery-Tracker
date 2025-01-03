@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Frontend service
+  frontend:
+    build:
+      context: ./BunkerDeliveryApp
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    networks:
+      - bunker-network
+
+  # Backend API service
+  api:
+    build:
+      context: ./BunkerDeliveryAPI
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - bunker-network
+
+networks:
+  bunker-network:
+    driver: bridge 
