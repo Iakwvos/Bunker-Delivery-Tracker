@@ -1,90 +1,130 @@
 # Bunker Delivery Tracker
 
-A modern web application for managing marine fuel deliveries, offering real-time tracking, comprehensive delivery management, and detailed analytics.
+A full-stack web application for managing and monitoring marine fuel (bunker) deliveries — featuring real-time tracking, an interactive map view, delivery management, and analytics.
+
+> Optimized for desktop use to provide the best experience with maps and detailed analytics.
+
+---
 
 ## Features
 
-- Real-time delivery tracking
-- Comprehensive delivery management
-- Detailed analytics and statistics
-- Interactive map view
-- Fuel distribution monitoring
-- Status tracking (Scheduled, In Progress, Completed)
+- **Delivery Management** — Create, update, and delete fuel delivery records
+- **Real-Time Tracking** — Monitor delivery status from scheduled to completion
+- **Interactive Map** — Visualize vessel and delivery locations (port or at sea)
+- **Analytics Dashboard** — Stats on fuel distribution and delivery trends
+- **Filtering** — Filter deliveries by vessel name, fuel type, or status
+
+---
 
 ## Tech Stack
 
-### Frontend
-- React
-- TypeScript
-- Material-UI
-- Framer Motion
+| Layer | Technologies |
+|-------|-------------|
+| Frontend | React, TypeScript, Material-UI, Framer Motion |
+| Backend | .NET Core 8, ASP.NET Core, Entity Framework, C# |
+| Database | SQL Server |
+| DevOps | Docker, Docker Compose |
 
-### Backend
-- .NET Core 8
-- C#
-- Entity Framework
-- ASP.NET Core
-- SQL Server
-- RESTful APIs
+---
+
+## Data Model
+
+**Delivery**
+| Field | Type | Description |
+|-------|------|-------------|
+| `Id` | int | Unique identifier |
+| `VesselName` | string | Name of the vessel |
+| `FuelType` | string | Type of bunker fuel |
+| `Quantity` | string | Amount of fuel |
+| `Status` | enum | `Scheduled` / `InProgress` / `Completed` |
+| `DeliveryTime` | DateTime | Scheduled or actual delivery time |
+| `CurrentLocation` | Location? | Optional GPS location (name, lat, lng, type) |
+
+**Location Types:** `Port` / `Sea`
+
+---
+
+## API Endpoints
+
+Base URL: `http://localhost:5000/api/delivery`
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | List all deliveries (supports `?vesselName=`, `?fuelType=`, `?status=` filters) |
+| `GET` | `/{id}` | Get a delivery by ID |
+| `POST` | `/` | Create a new delivery |
+| `PUT` | `/{id}` | Update an existing delivery |
+| `DELETE` | `/{id}` | Delete a delivery |
+
+---
 
 ## Prerequisites
 
-- Node.js 18+
-- .NET Core SDK 8.0
-- Docker (optional)
+- [Node.js 18+](https://nodejs.org/)
+- [.NET Core SDK 8.0](https://dotnet.microsoft.com/download)
+- [Docker](https://www.docker.com/) *(optional)*
+
+---
 
 ## Getting Started
 
-### Running with Docker
+### Option 1 — Docker (recommended)
 
-1. Clone the repository:
 ```bash
 git clone https://github.com/Iakwvos/Bunker-Delivery-Tracker.git
 cd Bunker-Delivery-Tracker
-```
-
-2. Run with Docker Compose:
-```bash
 docker-compose up --build
 ```
 
-The application will be available at:
-- Frontend: http://localhost
-- Backend API: http://localhost:5000
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost |
+| Backend API | http://localhost:5000 |
 
-### Running Locally
+---
 
-1. Start the Backend:
+### Option 2 — Run Locally
+
+**1. Start the Backend**
 ```bash
 cd BunkerDeliveryAPI
 dotnet restore
 dotnet run
 ```
 
-2. Start the Frontend:
+**2. Start the Frontend**
 ```bash
 cd BunkerDeliveryApp
 npm install
 npm run dev
 ```
 
+---
+
 ## Project Structure
 
 ```
-├── BunkerDeliveryAPI/     # Backend .NET Core application
-├── BunkerDeliveryApp/     # Frontend React application
-├── docker-compose.yml     # Docker composition file
-└── README.md             # Project documentation
+Bunker-Delivery-Tracker/
+├── BunkerDeliveryAPI/          # .NET Core 8 backend
+│   ├── Controllers/            # REST API controllers
+│   ├── Models/                 # Data models (Delivery, Location)
+│   ├── Services/               # Business logic layer
+│   ├── Program.cs              # App entry point
+│   └── Dockerfile
+├── BunkerDeliveryApp/          # React frontend
+│   └── src/
+│       ├── components/         # UI components (Map, DeliveryList, etc.)
+│       ├── services/           # API client services
+│       ├── hooks/              # Custom React hooks
+│       └── data/               # Static/seed data
+├── docker-compose.yml
+└── README.md
 ```
+
+---
 
 ## Developer
 
-Jake Yunkee - Full-Stack Developer
-- Email: retail.ecom.management@gmail.com
-- Location: Athens, Greece
-- Phone: +306981563865
-
-## Notes
-
-- This application is optimized for desktop use to provide the best experience with maps and detailed analytics.
-- The project uses modern web technologies and follows best practices for both frontend and backend development. 
+**Jake Yunkee** — Full-Stack Developer
+Athens, Greece
+retail.ecom.management@gmail.com
